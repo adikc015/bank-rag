@@ -14,3 +14,4 @@ python-dotenv==1.2.2
 comtypes==1.4.16
 pypiwin32==223
 pywin32==311
+boto3==1.42.75

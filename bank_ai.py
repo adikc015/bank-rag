@@ -18,6 +18,8 @@ import os
 import pyttsx3
 import threading
 
+from sns_email import send_email
+
 # -----------------------------
 # CONFIG
 # -----------------------------
@@ -154,6 +156,8 @@ def perform_transaction(user, amount, txn_type, description):
     cursor.execute("""
         UPDATE customers SET balance=%s WHERE id=%s
     """, (new_balance, user_id))
+
+    send_email(f"{user} performed {txn_type} of Rs {amount}")
 
     conn.commit()
     conn.close()
